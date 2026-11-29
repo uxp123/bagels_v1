@@ -4,7 +4,7 @@
 One command pulls live financials and the company's latest SEC 10-K, runs them
 through a retrieval pipeline, and prints an analyst report with a verdict.
 
-[Features](#-what-it-does) · [How it works](#-how-it-works) · [Setup](#-setup--running) · [Configuration](#️-configuration-reference) · [Troubleshooting](#-troubleshooting)
+[Preview](#preview) · [Features](#-what-it-does) · [How it works](#-how-it-works) · [Setup](#-setup--running) · [Configuration](#️-configuration-reference) · [Troubleshooting](#-troubleshooting)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Claude API](https://img.shields.io/badge/LLM-Claude%20Sonnet%204.5-D97757)
@@ -15,8 +15,102 @@ through a retrieval pipeline, and prints an analyst report with a verdict.
 
 ---
 
+## Preview
+
+```
+$ python bagels_v1.py NVDA
+
+        ██████████
+     ███░░░░░░░░░███
+   ██░░░░░░░░░░░░░░░██
+  █░░░░░░█████░░░░░░░█
+ █░░░░███     ███░░░░░█
+ █░░░██         ██░░░░█
+ █░░░██  BAGELS ██░░░░█
+ █░░░██         ██░░░░█
+ █░░░░███     ███░░░░░█
+  █░░░░░░█████░░░░░░░█
+   ██░░░░░░░░░░░░░░░██
+     ███░░░░░░░░░███
+        ██████████
+
+⠸ Fetching financial metrics...     done
+⠸ Fetching SEC 10-K filing...       done
+⠸ Running RAG + LLM analysis...     done
+
+╭──────────────────────────────────────────╮
+│  NVIDIA Corporation   Stock Price: $214.86  │
+╰──────────────────────────────────────────╯
+
+╭──────────── Valuation ─────────────╮  ╭────────── Profitability ───────────╮
+│                                    │  │                                    │
+│  Trailing P/E              32.9x   │  │  Gross Margin              74.1%   │
+│  Forward P/E               17.0x   │  │  Operating Margin          65.6%   │
+│  Market Cap                $5.2T   │  │  Profit Margin             63.0%   │
+│  EV / EBITDA               31.2x   │  │  Return on Equity         114.3%   │
+│  Price to Book             33.2x   │  │  Return on Assets          52.7%   │
+│                                    │  │                                    │
+╰────────────────────────────────────╯  ╰────────────────────────────────────╯
+
+╭───────── Financial Health ─────────╮  ╭────────────── Growth ──────────────╮
+│                                    │  │                                    │
+│  Total Debt               $12.8B   │  │  Revenue Growth            85.2%   │
+│  Total Cash               $53.2B   │  │  Earnings Growth          214.5%   │
+│  Debt to Equity              6.6   │  │  Earnings Q Growth        210.6%   │
+│  Current Ratio               3.4   │  │  Free Cash Flow           $46.3B   │
+│  Quick Ratio                 2.1   │  │                                    │
+│                                    │  │                                    │
+╰────────────────────────────────────╯  ╰────────────────────────────────────╯
+
+AI Analysis  (claude-sonnet-4-5)
+────────────────────────────────────────────────────────────────────────────────
+
+╭─ Segment Breakdown ──────────────────────────────────────────────────────────╮
+│  • Compute & Networking: Data Center accelerated computing, AI solutions,    │
+│    and automotive platforms. $193.5B revenue (90% of total), up 67% YoY.     │
+│  • Graphics: GeForce GPUs for gaming and RTX for enterprise workstations.    │
+│    $22.5B revenue (10% of total), up 57% YoY.                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Competitive Moat ───────────────────────────────────────────────────────────╮
+│  Formidable moat driven by the proprietary CUDA software ecosystem with      │
+│  deep developer lock-in, technological leadership in accelerated computing,  │
+│  and high switching costs as customers standardize on the platform.          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Risk Factors  5 flagged ────────────────────────────────────────────────────╮
+│  ▲ Revenue concentration: one customer represents 22% of total revenue       │
+│  ▲ Geopolitical exposure: US export controls on China sales                  │
+│  ▲ Competition from hyperscalers developing internal AI chips                │
+│  ▲ Inventory risk: $4.5B charge for H20 excess inventory in Q1               │
+│  ▲ Valuation depends on sustained exceptional growth                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Red Flags  4 flagged ───────────────────────────────────────────────────────╮
+│  ✗ Gross margin compression from 75.0% to 74.1% YoY                          │
+│  ✗ $17.5B invested in illiquid early-stage AI startups                       │
+│  ✗ $3.5B in facility lease guarantees as contingent liabilities              │
+│  ✗ Debt-to-equity of 6.6 elevated versus historical average                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Verdict ────────────────────────────────────────────────────────────────────╮
+│  Exceptional growth and AI market leadership, but margin compression,        │
+│  customer concentration, and extreme multiples warrant caution.      HOLD    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+                    ─────────────────────────────
+        Not financial advice · Bagels v1 · Data via yfinance + SEC EDGAR
+```
+
+> Colors are lost in a code block. In the terminal, metrics render green / yellow / red
+> by health, risk factors in amber, red flags in red, and the verdict border matches
+> the signal.
+
+---
+
 ## Table of contents
 
+0. [Preview](#preview)
 1. [What it does](#-what-it-does)
 2. [How it works](#-how-it-works)
 3. [Repository layout](#-repository-layout)
