@@ -1,0 +1,10 @@
+anthropic
+beautifulsoup4
+chromadb
+python-dotenv
+rich
+sec-edgar-downloader
+sentence-transformers
+torch
+transformers
+yfinance

@@ -1,0 +1,8 @@
+.env
+.venv/
+venv/
+chroma_db/
+sec-edgar-filings/
+reports/
+__pycache__/
+.DS_Store
